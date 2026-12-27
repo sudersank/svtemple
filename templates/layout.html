@@ -1,0 +1,209 @@
+{{define "layout"}}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{.Name}} — {{.Location}}</title>
+  <style>
+    :root {
+      --bg: #faf7f2;
+      --surface: #ffffff;
+      --ink: #241914;
+      --muted: #63534b;
+      --maroon: #6e1f1f;
+      --maroon-dark: #4b1212;
+      --saffron: #c2410c;
+      --gold: #d97706;
+      --border: #eadfd3;
+      --shadow: 0 10px 28px rgba(36, 25, 20, 0.08);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.6;
+    }
+    a { color: var(--saffron); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 1.25rem; }
+
+    /* Top Nav */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--maroon-dark);
+      color: #fff;
+      border-bottom: 2px solid var(--gold);
+    }
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      min-height: 58px;
+      flex-wrap: wrap;
+    }
+    .brand { font-weight: 700; color: #fff; font-size: 1.05rem; letter-spacing: 0.2px; }
+    .brand:hover { text-decoration: none; }
+    .nav-links { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; font-size: 0.92rem; }
+    .nav-links a { color: #f6ece4; font-weight: 500; }
+    .nav-links a:hover { color: #fff; text-decoration: none; }
+    .nav-live {
+      background: var(--saffron);
+      color: #fff !important;
+      padding: 0.28rem 0.65rem;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+
+    /* Notice Banner */
+    .notice {
+      background: #fffbeb;
+      border-bottom: 1px solid #fde68a;
+      color: #78350f;
+      font-size: 0.9rem;
+      padding: 0.55rem 0;
+    }
+
+    /* Sections & Cards */
+    main { padding: 2.25rem 0 3.25rem; }
+    section { margin-top: 2.5rem; }
+    section:first-child { margin-top: 0; }
+    .section-title {
+      margin: 0 0 1rem;
+      font-size: 1.45rem;
+      color: var(--maroon);
+      border-left: 4px solid var(--saffron);
+      padding-left: 0.7rem;
+    }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.25rem;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.25rem;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .card img {
+      width: 100%;
+      height: 195px;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+      background: #efe6dc;
+    }
+    .card-body { padding: 1.1rem 1.2rem 1.25rem; display: flex; flex-direction: column; gap: 0.45rem; flex: 1; }
+    .tag { font-size: 0.74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--saffron); }
+    .card h3 { margin: 0; font-size: 1.15rem; color: var(--maroon); }
+    .meta { font-size: 0.88rem; color: var(--muted); font-weight: 600; }
+    .card p { margin: 0; color: var(--ink); font-size: 0.94rem; }
+    .card-footer { margin-top: auto; padding-top: 0.5rem; font-weight: 600; font-size: 0.92rem; }
+
+    /* Tables */
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: 0.8rem 1rem; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
+    thead th { background: #fdf4ea; color: var(--maroon); font-weight: 700; }
+    tbody tr:last-child td { border-bottom: none; }
+    .time-col { width: 210px; font-weight: 600; color: var(--maroon-dark); white-space: nowrap; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.65rem 1.1rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.94rem;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: var(--saffron);
+      color: #fff;
+    }
+    .btn:hover { background: #9a3412; text-decoration: none; }
+    .btn-ghost { background: rgba(255, 255, 255, 0.14); color: #fff; }
+    .btn-ghost:hover { background: rgba(255, 255, 255, 0.24); }
+
+    /* Footer */
+    footer {
+      background: var(--maroon-dark);
+      color: #f3e8df;
+      padding: 2rem 0;
+      font-size: 0.92rem;
+      border-top: 3px solid var(--gold);
+    }
+    .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem; }
+    footer h4 { margin: 0 0 0.4rem; color: #fff; }
+    footer p { margin: 0.2rem 0; }
+
+    @media (max-width: 640px) {
+      .time-col { width: auto; white-space: normal; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="/">{{.Name}}</a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="/">Home</a>
+        <a href="/#today">Schedule</a>
+        <a href="/#panchangam">Panchangam</a>
+        <a href="/#hours">Hours</a>
+        <a href="/events">Events</a>
+        <a href="/festivals">Festivals</a>
+        <a href="/gallery">Gallery</a>
+        <a href="/#contact">Contact</a>
+        <a class="nav-live" href="{{.LiveStreamURL}}" target="_blank" rel="noopener">● Live</a>
+      </nav>
+    </div>
+  </header>
+
+  {{if .Notice}}
+  <div class="notice">
+    <div class="container">{{.Notice}}</div>
+  </div>
+  {{end}}
+
+  {{template "content" .}}
+
+  <footer id="contact">
+    <div class="container footer-grid">
+      <div>
+        <h4>{{.Name}}</h4>
+        <p>{{.Address}}</p>
+        <p>{{.Landmark}}</p>
+      </div>
+      <div>
+        <h4>Connect</h4>
+        <p>Phone: {{.Phone}}</p>
+        <p>Email: {{.Email}}</p>
+        <p><a href="{{.LiveStreamURL}}" target="_blank" rel="noopener" style="color:#fde68a;">{{.LiveStreamLabel}}</a></p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
+{{end}}

@@ -1,0 +1,25 @@
+{{template "layout" .}}
+
+{{define "content"}}
+<main class="container">
+  <h1 class="section-title">Temple Photos &amp; Darshan Gallery</h1>
+  {{if .Gallery}}
+  <div class="grid-3">
+    {{range .Gallery}}
+    <article class="card">
+      <img src="{{.ImgURL}}" alt="{{.Title}}">
+      <div class="card-body">
+        <div class="tag">{{.Date}}</div>
+        <h3>{{.Title}}</h3>
+        <p>{{.Caption}}</p>
+      </div>
+    </article>
+    {{end}}
+  </div>
+  {{else}}
+  <div class="panel" style="padding:1.25rem;">
+    <p style="margin:0;">Gallery photos will appear here once added to <code>data/gallery.json</code>.</p>
+  </div>
+  {{end}}
+</main>
+{{end}}

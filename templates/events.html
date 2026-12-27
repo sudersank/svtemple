@@ -1,0 +1,25 @@
+{{template "layout" .}}
+
+{{define "content"}}
+<main class="container">
+  <h1 class="section-title">Upcoming Events &amp; Observances</h1>
+  {{if .Events}}
+  <div class="grid-2">
+    {{range .Events}}
+    <article class="card">
+      <div class="card-body">
+        <div class="tag">{{.Date}} · {{.Time}}</div>
+        <h3>{{.Title}}</h3>
+        <div class="meta">{{.Location}}</div>
+        <p>{{.Desc}}</p>
+      </div>
+    </article>
+    {{end}}
+  </div>
+  {{else}}
+  <div class="panel" style="padding:1.25rem;">
+    <p style="margin:0;">No upcoming events are listed right now. Check back soon or follow <a href="{{.LiveStreamURL}}" target="_blank" rel="noopener">live temple updates</a>.</p>
+  </div>
+  {{end}}
+</main>
+{{end}}

@@ -1,0 +1,211 @@
+{{define "content"}}
+<style>
+  .hero {
+    position: relative;
+    min-height: 410px;
+    display: flex;
+    align-items: center;
+    color: #fff;
+    background:
+      linear-gradient(180deg, rgba(31, 12, 10, 0.68) 0%, rgba(31, 12, 10, 0.82) 100%),
+      url("{{.HeroImg}}") center/cover no-repeat;
+  }
+  .hero-inner { padding: 3.5rem 0; max-width: 760px; }
+  .hero h1 { margin: 0 0 0.65rem; font-size: clamp(2rem, 4.5vw, 3rem); line-height: 1.15; }
+  .hero p { margin: 0 0 1.4rem; font-size: 1.05rem; color: #f7ede4; }
+  .btn-row { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+</style>
+
+<section class="hero">
+  <div class="container hero-inner">
+    <h1>{{.Name}}</h1>
+    <p>{{.Tagline}} · {{.Location}}</p>
+    <div class="btn-row">
+      <a class="btn" href="#today">Daily Schedule</a>
+      <a class="btn btn-ghost" href="/events">Upcoming Events</a>
+      <a class="btn btn-ghost" href="{{.MapsURL}}" target="_blank" rel="noopener">Location &amp; Directions</a>
+      <a class="btn" href="{{.LiveStreamURL}}" target="_blank" rel="noopener">● {{.LiveStreamLabel}}</a>
+    </div>
+  </div>
+</section>
+
+<main class="container">
+  <section id="highlights">
+    <div class="grid-3">
+      {{range .Highlights}}
+      <article class="card">
+        <img src="{{.ImgURL}}" alt="{{.Title}}">
+        <div class="card-body">
+          <div class="tag">{{.Tag}}</div>
+          <h3>{{.Title}}</h3>
+          <div class="meta">{{.Schedule}}</div>
+          <p>{{.Desc}}</p>
+          <div class="card-footer"><a href="{{.Link}}">{{.CTA}} →</a></div>
+        </div>
+      </article>
+      {{end}}
+    </div>
+  </section>
+
+  <section id="today">
+    <h2 class="section-title">{{.TodayLabel}}</h2>
+    <div class="panel">
+      <table>
+        <thead>
+          <tr>
+            <th>Time / Observance</th>
+            <th>Pooja / Darshan</th>
+            <th>Notes</th>
+          </tr>
+        </thead>
+        <tbody>
+          {{range .TodaySchedule}}
+          <tr>
+            <td class="time-col">{{.Time}}</td>
+            <td><strong>{{.Title}}</strong></td>
+            <td>{{.Note}}</td>
+          </tr>
+          {{end}}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="panchangam">
+    <h2 class="section-title">Today's Tamil Calendar &amp; Panchangam (Trichy)</h2>
+    <div class="panel">
+      <table>
+        <thead>
+          <tr>
+            <th colspan="2" id="tc-header">Loading today's Tamil Calendar &amp; Panchangam...</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="time-col">Tamil Date</td><td id="tc-tamil-date">—</td></tr>
+          <tr><td class="time-col">Nakshatram</td><td id="tc-nakshatram">—</td></tr>
+          <tr><td class="time-col">Tithi</td><td id="tc-tithi">—</td></tr>
+          <tr><td class="time-col">Yogam / Karanam</td><td id="tc-yk">—</td></tr>
+          <tr><td class="time-col">Raasi</td><td id="tc-raasi">—</td></tr>
+          <tr><td class="time-col">Nalla Neram</td><td id="tc-nalla">—</td></tr>
+          <tr><td class="time-col">Rahu Kalam</td><td id="tc-rahu">—</td></tr>
+          <tr><td class="time-col">Yamagandam</td><td id="tc-yama">—</td></tr>
+          <tr><td class="time-col">Kuligai</td><td id="tc-kuligai">—</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="hours">
+    <h2 class="section-title">Weekly Darshan Hours &amp; Special Poojas</h2>
+    <div class="grid-2">
+      <div class="panel">
+        <table>
+          <thead>
+            <tr><th>Days</th><th>Morning</th><th>Evening</th></tr>
+          </thead>
+          <tbody>
+            {{range .WeeklyHours}}
+            <tr>
+              <td><strong>{{.Day}}</strong></td>
+              <td>{{.Morning}}</td>
+              <td>{{.Evening}}</td>
+            </tr>
+            {{end}}
+          </tbody>
+        </table>
+      </div>
+      <div class="panel">
+        <table>
+          <thead>
+            <tr><th>Observance</th><th>Morning</th><th>Evening</th></tr>
+          </thead>
+          <tbody>
+            {{range .WeeklyPujas}}
+            <tr>
+              <td><strong>{{.Day}}</strong></td>
+              <td>{{.Morning}}</td>
+              <td>{{.Evening}}</td>
+            </tr>
+            {{end}}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="/static/js/panchang.js"></script>
+<script>
+  (function () {
+    const now = new Date();
+    const istDate = new Date(now.toLocaleString("en-US", { timeZone: "Asia/Kolkata" }));
+    const day = istDate.getDay();
+
+    const timings = {
+      0: { nalla: "7:45 AM – 8:45 AM | 3:15 PM – 4:15 PM", rahu: "4:30 PM – 6:00 PM", yama: "12:00 PM – 1:30 PM", kuligai: "3:00 PM – 4:30 PM" },
+      1: { nalla: "6:15 AM – 7:15 AM | 4:45 PM – 5:45 PM", rahu: "7:30 AM – 9:00 AM", yama: "10:30 AM – 12:00 PM", kuligai: "1:30 PM – 3:00 PM" },
+      2: { nalla: "7:45 AM – 8:45 AM | 4:45 PM – 5:45 PM", rahu: "3:00 PM – 4:30 PM", yama: "9:00 AM – 10:30 AM", kuligai: "12:00 PM – 1:30 PM" },
+      3: { nalla: "9:15 AM – 10:15 AM | 4:45 PM – 5:45 PM", rahu: "12:00 PM – 1:30 PM", yama: "7:30 AM – 9:00 AM", kuligai: "10:30 AM – 12:00 PM" },
+      4: { nalla: "10:45 AM – 11:45 AM | —", rahu: "1:30 PM – 3:00 PM", yama: "6:00 AM – 7:30 AM", kuligai: "9:00 AM – 10:30 AM" },
+      5: { nalla: "9:15 AM – 10:15 AM | 4:45 PM – 5:45 PM", rahu: "10:30 AM – 12:00 PM", yama: "3:00 PM – 4:30 PM", kuligai: "7:30 AM – 9:00 AM" },
+      6: { nalla: "7:45 AM – 8:45 AM | 4:45 PM – 5:45 PM", rahu: "9:00 AM – 10:30 AM", yama: "1:30 PM – 3:00 PM", kuligai: "6:00 AM – 7:30 AM" }
+    };
+
+    const tamilMonths = [
+      { name: "Thai", m: 1, d: 14 },
+      { name: "Maasi", m: 2, d: 13 },
+      { name: "Panguni", m: 3, d: 14 },
+      { name: "Chithirai", m: 4, d: 14 },
+      { name: "Vaikasi", m: 5, d: 15 },
+      { name: "Aani", m: 6, d: 15 },
+      { name: "Aadi", m: 7, d: 17 },
+      { name: "Aavani", m: 8, d: 17 },
+      { name: "Purattasi", m: 9, d: 17 },
+      { name: "Aippasi", m: 10, d: 17 },
+      { name: "Karthigai", m: 11, d: 16 },
+      { name: "Margazhi", m: 12, d: 16 }
+    ];
+
+    function getTamilDate(dt) {
+      const y = dt.getFullYear();
+      const candidates = tamilMonths.map(tm => ({
+        name: tm.name,
+        start: new Date(y, tm.m - 1, tm.d)
+      }));
+      candidates.unshift({ name: "Margazhi", start: new Date(y - 1, 11, 16) });
+      const cur = new Date(y, dt.getMonth(), dt.getDate());
+      let current = candidates[0];
+      for (const c of candidates) {
+        if (cur >= c.start) current = c;
+      }
+      const diffDays = Math.floor((cur - current.start) / (1000 * 60 * 60 * 24)) + 1;
+      return `${current.name} ${diffDays}`;
+    }
+
+    document.getElementById("tc-header").textContent = istDate.toLocaleDateString("en-IN", {
+      weekday: "long", day: "numeric", month: "long", year: "numeric"
+    });
+    document.getElementById("tc-tamil-date").textContent = getTamilDate(istDate);
+
+    const t = timings[day];
+    document.getElementById("tc-nalla").textContent = t.nalla;
+    document.getElementById("tc-rahu").textContent = t.rahu;
+    document.getElementById("tc-yama").textContent = t.yama;
+    document.getElementById("tc-kuligai").textContent = t.kuligai;
+
+    try {
+      if (typeof panchang !== "undefined" && typeof panchang.calculate === "function") {
+        panchang.calculate(istDate);
+        document.getElementById("tc-nakshatram").textContent = panchang.Nakshatra?.name || "—";
+        document.getElementById("tc-tithi").textContent = panchang.Tithi?.name || "—";
+        const yoga = panchang.Yoga?.name || "—";
+        const karna = panchang.Karna?.name || "—";
+        document.getElementById("tc-yk").textContent = `${yoga} · ${karna}`;
+        document.getElementById("tc-raasi").textContent = panchang.Raasi?.name || "—";
+      }
+    } catch (e) {
+      console.error("Panchang calculation error:", e);
+    }
+  })();
+</script>
+{{end}}

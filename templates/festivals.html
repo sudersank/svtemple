@@ -1,0 +1,92 @@
+{{ define "content" }}
+<main class="container">
+  <section class="page-head">
+    <h1 class="section-title">Festivals &amp; Observances</h1>
+    {{ if .PriestNote }}
+    <div class="panel" style="padding: 1rem 1.25rem;">
+      <p style="margin: 0; color: var(--muted);">{{ .PriestNote }}</p>
+    </div>
+    {{ end }}
+  </section>
+
+  <section>
+    <h2 class="section-title">Upcoming Darshan Highlights (from {{ .TodayIST }} IST)</h2>
+    <div class="panel" style="padding: 1rem 1.25rem;">
+      {{ if .Upcoming }}
+      <ul style="margin: 0; padding-left: 1.25rem;">
+        {{ range .Upcoming }}
+        <li style="margin: 0.35rem 0;">
+          <strong>{{ .Date }}</strong> — {{ .Name }}
+          <span class="tag">({{ .Category }})</span>
+        </li>
+        {{ end }}
+      </ul>
+      {{ else }}
+      <p style="margin: 0; color: var(--muted);">No upcoming entries in the current JSON window.</p>
+      {{ end }}
+    </div>
+  </section>
+
+  <section>
+    <h2 class="section-title">Filter Festivals</h2>
+    <form method="get" action="/festivals" class="panel" style="padding: 1rem 1.25rem; display: flex; gap: 1rem; flex-wrap: wrap; align-items: end;">
+      <label style="display: flex; flex-direction: column; gap: 0.3rem; font-weight: 600;">
+        Year
+        <select name="year" style="padding: 0.45rem 0.65rem; border-radius: 6px; border: 1px solid var(--border);">
+          <option value="All" {{ if or (eq .SelectedYear "") (eq .SelectedYear "All") }}selected{{ end }}>All</option>
+          <option value="2026" {{ if eq .SelectedYear "2026" }}selected{{ end }}>2026</option>
+          <option value="2027" {{ if eq .SelectedYear "2027" }}selected{{ end }}>2027</option>
+          <option value="2028" {{ if eq .SelectedYear "2028" }}selected{{ end }}>2028</option>
+        </select>
+      </label>
+
+      <label style="display: flex; flex-direction: column; gap: 0.3rem; font-weight: 600;">
+        Category
+        <select name="category" style="padding: 0.45rem 0.65rem; border-radius: 6px; border: 1px solid var(--border);">
+          <option value="All" {{ if or (eq .SelectedCat "") (eq .SelectedCat "All") }}selected{{ end }}>All</option>
+          {{ range .Categories }}
+          <option value="{{ . }}" {{ if eq $.SelectedCat . }}selected{{ end }}>{{ . }}</option>
+          {{ end }}
+        </select>
+      </label>
+
+      <button type="submit" class="btn">Filter</button>
+    </form>
+  </section>
+
+  <section>
+    <h2 class="section-title">Schedule</h2>
+    <div class="panel">
+      <table>
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Festival</th>
+            <th>Deity</th>
+            <th>Category</th>
+            <th>What to Do</th>
+          </tr>
+        </thead>
+        <tbody>
+          {{ range .AllFestivals }}
+          <tr>
+            <td class="time-col">{{ .Date }}</td>
+            <td>
+              <strong>{{ .Name }}</strong>
+              <div style="color: var(--muted); font-size: 0.9rem;">{{ .Summary }}</div>
+            </td>
+            <td>{{ .Deity }}</td>
+            <td>{{ .Category }}</td>
+            <td>{{ .Observance }}</td>
+          </tr>
+          {{ else }}
+          <tr>
+            <td colspan="5" style="color: var(--muted);">No matching festivals for this filter.</td>
+          </tr>
+          {{ end }}
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+{{ end }}
